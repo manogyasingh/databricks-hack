@@ -1,0 +1,468 @@
+const translations = {
+  en: {
+    // Navbar
+    nav: {
+      formFiller: "01. Form Filler",
+      analytics: "02. Analytics",
+      help: "03. Help",
+      apiConnected: "API Connected",
+      apiMissing: "API Missing",
+    },
+
+    // FormFiller
+    form: {
+      title: "AI PDF Form Filler",
+      subtitle: "Upload a PDF, let AI find the blanks, fill them using voice or text, and download the result.",
+      pagesUploaded: (n) => `${n} page${n !== 1 ? "s" : ""} uploaded`,
+      analyzePdf: "Analyze PDF",
+      analyzingPages: "Analyzing pages with AI\u2026",
+      fillDetails: "Fill in the Details",
+      voiceMode: "Voice mode",
+      page: "Page",
+      generatePdf: "Generate Filled PDF",
+      pdfSuccess: "PDF generated and downloaded successfully.",
+      startOver: "Start Over",
+    },
+
+    // PdfUpload
+    upload: {
+      uploading: "Uploading\u2026",
+      dropHere: "Drop your PDF here",
+      dragDrop: "Drag & drop a PDF, or click to browse",
+      supports: "Supports single PDF files",
+    },
+
+    // FieldEditor
+    field: {
+      fieldLabel: (n) => `Field ${n}`,
+      enterPlaceholder: (label) => `Enter ${label}`,
+      enterValue: "Enter value",
+    },
+
+    // VoiceInput
+    voice: {
+      playPrompt: "Play Prompt",
+      transcribing: "Transcribing\u2026",
+      raw: "Raw:",
+      orTypeManually: "Or type manually",
+      stopRecording: "Stop recording",
+      startRecording: "Start recording",
+      nextFieldIn: (s) => `Next field in ${s}s\u2026`,
+      cancelAdvance: "Stay",
+    },
+
+    // PdfPreview
+    preview: {
+      pdfPage: "PDF page",
+    },
+
+    // Analytics
+    analytics: {
+      title: "Analytics",
+      subtitle: "Insights from Delta Lake tables \u2014 powered by Databricks Lakehouse.",
+      overview: "Overview",
+      refresh: "Refresh",
+      totalSubmissions: "Total Submissions",
+      voiceSubmissions: "Voice Submissions",
+      fieldsFilled: "Fields Filled",
+      avgTime: "Avg Time",
+      submissionsByLanguage: "Submissions by Language",
+      noLanguageData: "No language data yet",
+      dailySubmissions: "Daily Submissions",
+      noDailyData: "No daily data yet",
+      recentSubmissions: "Recent Submissions",
+      noSubmissions: "No submissions yet \u2014 fill a form to see data here.",
+      tableId: "ID",
+      tableUser: "User",
+      tablePages: "Pages",
+      tableFields: "Fields",
+      tableVoice: "Voice",
+      tableLanguage: "Language",
+      tableTime: "Time",
+      tableDate: "Date",
+      yes: "Yes",
+      no: "No",
+    },
+
+    // Help
+    help: {
+      title: "Help & Setup",
+      subtitle: "Everything you need to configure and run the AI PDF Form Filler on Databricks.",
+      aboutTitle: "About This App",
+      aboutDescription: "AI PDF Form Filler is an application built for Databricks that:",
+      aboutFeatures: [
+        "Detects form fields using Vision LLMs (via OpenRouter)",
+        "Supports voice input in 10+ Indian languages (via Sarvam AI)",
+        "Stores PDFs in Unity Catalog Volumes",
+        "Logs submissions to Delta Lake tables",
+        "Provides analytics on form usage",
+      ],
+      indianAiTitle: "Indian AI Models",
+      indianAiDesc: "This app uses Sarvam AI for speech-to-text and text-to-speech. Sarvam AI is an Indian company specializing in AI for Indian languages.",
+      apiKeysTitle: "API Keys",
+      apiKeysDesc: "Configure these as Databricks Secrets or environment variables:",
+      unityCatalogTitle: "Unity Catalog Setup",
+      unityCatalogDesc: "Create the following in your Databricks workspace:",
+      troubleshootingTitle: "Troubleshooting",
+      faqApiKey: "API key not found",
+      faqApiKeyAnswer: "Add the key to Databricks Secrets or set it as an environment variable. The sidebar status badge shows whether keys are configured.",
+      faqVolume: "Could not upload to Volume",
+      faqVolumeAnswer: "Ensure Unity Catalog is configured and the service principal has READ/WRITE VOLUME permissions on",
+      faqAnalytics: "No analytics data",
+      faqAnalyticsAnswer: "Run setup/create_tables.sql in the Databricks SQL Editor and ensure SQL_WAREHOUSE_ID is set.",
+    },
+
+    // Language names
+    langSelector: {
+      label: "Language",
+      en: "English",
+      hi: "हिन्दी",
+      mr: "मराठी",
+      ta: "தமிழ்",
+    },
+  },
+
+  hi: {
+    nav: {
+      formFiller: "01. फ़ॉर्म फ़िलर",
+      analytics: "02. विश्लेषण",
+      help: "03. सहायता",
+      apiConnected: "API जुड़ा हुआ",
+      apiMissing: "API अनुपलब्ध",
+    },
+
+    form: {
+      title: "AI PDF फ़ॉर्म फ़िलर",
+      subtitle: "PDF अपलोड करें, AI से खाली जगह खोजें, वॉइस या टेक्स्ट से भरें, और भरा हुआ PDF डाउनलोड करें।",
+      pagesUploaded: (n) => `${n} पृष्ठ अपलोड ${n !== 1 ? "किए गए" : "किया गया"}`,
+      analyzePdf: "PDF विश्लेषण करें",
+      analyzingPages: "AI से पृष्ठों का विश्लेषण हो रहा है\u2026",
+      fillDetails: "विवरण भरें",
+      voiceMode: "वॉइस मोड",
+      page: "पृष्ठ",
+      generatePdf: "भरा हुआ PDF बनाएं",
+      pdfSuccess: "PDF सफलतापूर्वक बनाया और डाउनलोड किया गया।",
+      startOver: "फिर से शुरू करें",
+    },
+
+    upload: {
+      uploading: "अपलोड हो रहा है\u2026",
+      dropHere: "अपना PDF यहाँ छोड़ें",
+      dragDrop: "PDF खींचकर छोड़ें, या ब्राउज़ करने के लिए क्लिक करें",
+      supports: "एकल PDF फ़ाइलें समर्थित हैं",
+    },
+
+    field: {
+      fieldLabel: (n) => `फ़ील्ड ${n}`,
+      enterPlaceholder: (label) => `${label} दर्ज करें`,
+      enterValue: "मान दर्ज करें",
+    },
+
+    voice: {
+      playPrompt: "प्रॉम्प्ट सुनें",
+      transcribing: "ट्रांसक्राइब हो रहा है\u2026",
+      raw: "मूल:",
+      orTypeManually: "या मैन्युअल रूप से टाइप करें",
+      stopRecording: "रिकॉर्डिंग बंद करें",
+      startRecording: "रिकॉर्डिंग शुरू करें",
+      nextFieldIn: (s) => `अगला फ़ील्ड ${s} सेकंड में\u2026`,
+      cancelAdvance: "रुकें",
+    },
+
+    preview: {
+      pdfPage: "PDF पृष्ठ",
+    },
+
+    analytics: {
+      title: "विश्लेषण",
+      subtitle: "Delta Lake तालिकाओं से अंतर्दृष्टि \u2014 Databricks Lakehouse द्वारा संचालित।",
+      overview: "अवलोकन",
+      refresh: "रिफ़्रेश",
+      totalSubmissions: "कुल सबमिशन",
+      voiceSubmissions: "वॉइस सबमिशन",
+      fieldsFilled: "भरे गए फ़ील्ड",
+      avgTime: "औसत समय",
+      submissionsByLanguage: "भाषा अनुसार सबमिशन",
+      noLanguageData: "अभी तक कोई भाषा डेटा नहीं",
+      dailySubmissions: "दैनिक सबमिशन",
+      noDailyData: "अभी तक कोई दैनिक डेटा नहीं",
+      recentSubmissions: "हाल के सबमिशन",
+      noSubmissions: "अभी तक कोई सबमिशन नहीं \u2014 यहाँ डेटा देखने के लिए फ़ॉर्म भरें।",
+      tableId: "ID",
+      tableUser: "उपयोगकर्ता",
+      tablePages: "पृष्ठ",
+      tableFields: "फ़ील्ड",
+      tableVoice: "वॉइस",
+      tableLanguage: "भाषा",
+      tableTime: "समय",
+      tableDate: "तारीख",
+      yes: "हाँ",
+      no: "नहीं",
+    },
+
+    help: {
+      title: "सहायता और सेटअप",
+      subtitle: "Databricks पर AI PDF फ़ॉर्म फ़िलर को कॉन्फ़िगर और चलाने के लिए सब कुछ।",
+      aboutTitle: "इस ऐप के बारे में",
+      aboutDescription: "AI PDF फ़ॉर्म फ़िलर Databricks के लिए बनाया गया एक ऐप है जो:",
+      aboutFeatures: [
+        "Vision LLMs (OpenRouter द्वारा) का उपयोग करके फ़ॉर्म फ़ील्ड का पता लगाता है",
+        "10+ भारतीय भाषाओं में वॉइस इनपुट का समर्थन करता है (Sarvam AI द्वारा)",
+        "Unity Catalog Volumes में PDF संग्रहीत करता है",
+        "Delta Lake तालिकाओं में सबमिशन लॉग करता है",
+        "फ़ॉर्म उपयोग पर विश्लेषण प्रदान करता है",
+      ],
+      indianAiTitle: "भारतीय AI मॉडल",
+      indianAiDesc: "यह ऐप स्पीच-टू-टेक्स्ट और टेक्स्ट-टू-स्पीच के लिए Sarvam AI का उपयोग करता है। Sarvam AI भारतीय भाषाओं के लिए AI में विशेषज्ञता रखने वाली एक भारतीय कंपनी है।",
+      apiKeysTitle: "API कुंजियाँ",
+      apiKeysDesc: "इन्हें Databricks Secrets या एनवायरनमेंट वैरिएबल के रूप में कॉन्फ़िगर करें:",
+      unityCatalogTitle: "Unity Catalog सेटअप",
+      unityCatalogDesc: "अपने Databricks वर्कस्पेस में निम्नलिखित बनाएं:",
+      troubleshootingTitle: "समस्या निवारण",
+      faqApiKey: "API कुंजी नहीं मिली",
+      faqApiKeyAnswer: "Databricks Secrets में कुंजी जोड़ें या एनवायरनमेंट वैरिएबल के रूप में सेट करें। साइडबार स्टेटस बैज दिखाता है कि कुंजियाँ कॉन्फ़िगर हैं या नहीं।",
+      faqVolume: "Volume पर अपलोड नहीं हो सका",
+      faqVolumeAnswer: "सुनिश्चित करें कि Unity Catalog कॉन्फ़िगर है और सर्विस प्रिंसिपल के पास READ/WRITE VOLUME अनुमतियाँ हैं",
+      faqAnalytics: "कोई विश्लेषण डेटा नहीं",
+      faqAnalyticsAnswer: "Databricks SQL Editor में setup/create_tables.sql चलाएं और सुनिश्चित करें कि SQL_WAREHOUSE_ID सेट है।",
+    },
+
+    langSelector: {
+      label: "भाषा",
+      en: "English",
+      hi: "हिन्दी",
+      mr: "मराठी",
+      ta: "தமிழ்",
+    },
+  },
+
+  mr: {
+    nav: {
+      formFiller: "01. फॉर्म फिलर",
+      analytics: "02. विश्लेषण",
+      help: "03. मदत",
+      apiConnected: "API जोडलेले",
+      apiMissing: "API उपलब्ध नाही",
+    },
+
+    form: {
+      title: "AI PDF फॉर्म फिलर",
+      subtitle: "PDF अपलोड करा, AI ने रिकाम्या जागा शोधा, व्हॉइस किंवा टेक्स्टने भरा, आणि भरलेला PDF डाउनलोड करा.",
+      pagesUploaded: (n) => `${n} पृष्ठ${n !== 1 ? "े" : ""} अपलोड ${n !== 1 ? "केली" : "केले"}`,
+      analyzePdf: "PDF विश्लेषण करा",
+      analyzingPages: "AI ने पृष्ठांचे विश्लेषण होत आहे\u2026",
+      fillDetails: "तपशील भरा",
+      voiceMode: "व्हॉइस मोड",
+      page: "पृष्ठ",
+      generatePdf: "भरलेला PDF तयार करा",
+      pdfSuccess: "PDF यशस्वीरित्या तयार आणि डाउनलोड केला.",
+      startOver: "पुन्हा सुरू करा",
+    },
+
+    upload: {
+      uploading: "अपलोड होत आहे\u2026",
+      dropHere: "तुमचा PDF येथे टाका",
+      dragDrop: "PDF ड्रॅग आणि ड्रॉप करा, किंवा ब्राउझ करण्यासाठी क्लिक करा",
+      supports: "एकल PDF फाइल्स समर्थित आहेत",
+    },
+
+    field: {
+      fieldLabel: (n) => `फील्ड ${n}`,
+      enterPlaceholder: (label) => `${label} प्रविष्ट करा`,
+      enterValue: "मूल्य प्रविष्ट करा",
+    },
+
+    voice: {
+      playPrompt: "प्रॉम्प्ट ऐका",
+      transcribing: "ट्रान्सक्राइब होत आहे\u2026",
+      raw: "मूळ:",
+      orTypeManually: "किंवा मॅन्युअली टाइप करा",
+      stopRecording: "रेकॉर्डिंग थांबवा",
+      startRecording: "रेकॉर्डिंग सुरू करा",
+      nextFieldIn: (s) => `पुढील फील्ड ${s} सेकंदात\u2026`,
+      cancelAdvance: "थांबा",
+    },
+
+    preview: {
+      pdfPage: "PDF पृष्ठ",
+    },
+
+    analytics: {
+      title: "विश्लेषण",
+      subtitle: "Delta Lake तक्त्यांमधून अंतर्दृष्टी \u2014 Databricks Lakehouse द्वारे संचालित.",
+      overview: "आढावा",
+      refresh: "रिफ्रेश",
+      totalSubmissions: "एकूण सबमिशन",
+      voiceSubmissions: "व्हॉइस सबमिशन",
+      fieldsFilled: "भरलेली फील्ड्स",
+      avgTime: "सरासरी वेळ",
+      submissionsByLanguage: "भाषेनुसार सबमिशन",
+      noLanguageData: "अद्याप भाषा डेटा नाही",
+      dailySubmissions: "दैनिक सबमिशन",
+      noDailyData: "अद्याप दैनिक डेटा नाही",
+      recentSubmissions: "अलीकडील सबमिशन",
+      noSubmissions: "अद्याप कोणतेही सबमिशन नाही \u2014 येथे डेटा पाहण्यासाठी फॉर्म भरा.",
+      tableId: "ID",
+      tableUser: "वापरकर्ता",
+      tablePages: "पृष्ठे",
+      tableFields: "फील्ड्स",
+      tableVoice: "व्हॉइस",
+      tableLanguage: "भाषा",
+      tableTime: "वेळ",
+      tableDate: "तारीख",
+      yes: "होय",
+      no: "नाही",
+    },
+
+    help: {
+      title: "मदत आणि सेटअप",
+      subtitle: "Databricks वर AI PDF फॉर्म फिलर कॉन्फिगर आणि चालवण्यासाठी सर्व काही.",
+      aboutTitle: "या अ\u200dॅपबद्दल",
+      aboutDescription: "AI PDF फॉर्म फिलर हे Databricks साठी तयार केलेले अ\u200dॅप आहे जे:",
+      aboutFeatures: [
+        "Vision LLMs (OpenRouter द्वारे) वापरून फॉर्म फील्ड शोधते",
+        "10+ भारतीय भाषांमध्ये व्हॉइस इनपुट समर्थित करते (Sarvam AI द्वारे)",
+        "Unity Catalog Volumes मध्ये PDF साठवते",
+        "Delta Lake तक्त्यांमध्ये सबमिशन लॉग करते",
+        "फॉर्म वापरावर विश्लेषण प्रदान करते",
+      ],
+      indianAiTitle: "भारतीय AI मॉडेल",
+      indianAiDesc: "हे अ\u200dॅप स्पीच-टू-टेक्स्ट आणि टेक्स्ट-टू-स्पीच साठी Sarvam AI वापरते. Sarvam AI ही भारतीय भाषांसाठी AI मध्ये तज्ञ असलेली भारतीय कंपनी आहे.",
+      apiKeysTitle: "API कळा",
+      apiKeysDesc: "हे Databricks Secrets किंवा एन्व्हायरनमेंट व्हेरिएबल म्हणून कॉन्फिगर करा:",
+      unityCatalogTitle: "Unity Catalog सेटअप",
+      unityCatalogDesc: "तुमच्या Databricks वर्कस्पेसमध्ये खालील तयार करा:",
+      troubleshootingTitle: "समस्या निवारण",
+      faqApiKey: "API कळ सापडली नाही",
+      faqApiKeyAnswer: "Databricks Secrets मध्ये कळ जोडा किंवा एन्व्हायरनमेंट व्हेरिएबल म्हणून सेट करा. साइडबार स्टेटस बॅज दाखवतो की कळा कॉन्फिगर आहेत की नाही.",
+      faqVolume: "Volume वर अपलोड होऊ शकले नाही",
+      faqVolumeAnswer: "Unity Catalog कॉन्फिगर आहे याची खात्री करा आणि सर्व्हिस प्रिन्सिपलकडे READ/WRITE VOLUME परवानग्या आहेत",
+      faqAnalytics: "विश्लेषण डेटा नाही",
+      faqAnalyticsAnswer: "Databricks SQL Editor मध्ये setup/create_tables.sql चालवा आणि SQL_WAREHOUSE_ID सेट आहे याची खात्री करा.",
+    },
+
+    langSelector: {
+      label: "भाषा",
+      en: "English",
+      hi: "हिन्दी",
+      mr: "मराठी",
+      ta: "தமிழ்",
+    },
+  },
+
+  ta: {
+    nav: {
+      formFiller: "01. படிவ நிரப்பி",
+      analytics: "02. பகுப்பாய்வு",
+      help: "03. உதவி",
+      apiConnected: "API இணைக்கப்பட்டது",
+      apiMissing: "API இல்லை",
+    },
+
+    form: {
+      title: "AI PDF படிவ நிரப்பி",
+      subtitle: "PDF பதிவேற்றம் செய்யுங்கள், AI மூலம் காலி இடங்களைக் கண்டறியுங்கள், குரல் அல்லது உரை மூலம் நிரப்புங்கள், முடிவை பதிவிறக்கம் செய்யுங்கள்.",
+      pagesUploaded: (n) => `${n} பக்கம்${n !== 1 ? "கள்" : ""} பதிவேற்றப்பட்டது`,
+      analyzePdf: "PDF ஐ பகுப்பாய்வு செய்",
+      analyzingPages: "AI மூலம் பக்கங்கள் பகுப்பாய்வு செய்யப்படுகிறது\u2026",
+      fillDetails: "விவரங்களை நிரப்புங்கள்",
+      voiceMode: "குரல் பயன்முறை",
+      page: "பக்கம்",
+      generatePdf: "நிரப்பப்பட்ட PDF உருவாக்கு",
+      pdfSuccess: "PDF வெற்றிகரமாக உருவாக்கப்பட்டு பதிவிறக்கம் செய்யப்பட்டது.",
+      startOver: "மீண்டும் தொடங்கு",
+    },
+
+    upload: {
+      uploading: "பதிவேற்றம் செய்யப்படுகிறது\u2026",
+      dropHere: "உங்கள் PDF ஐ இங்கே விடுங்கள்",
+      dragDrop: "PDF ஐ இழுத்து விடுங்கள், அல்லது உலாவ கிளிக் செய்யுங்கள்",
+      supports: "ஒற்றை PDF கோப்புகள் ஆதரிக்கப்படுகின்றன",
+    },
+
+    field: {
+      fieldLabel: (n) => `புலம் ${n}`,
+      enterPlaceholder: (label) => `${label} உள்ளிடவும்`,
+      enterValue: "மதிப்பை உள்ளிடவும்",
+    },
+
+    voice: {
+      playPrompt: "ப்ராம்ப்ட் கேளுங்கள்",
+      transcribing: "எழுத்துப்பெயர்ப்பு செய்யப்படுகிறது\u2026",
+      raw: "மூலம்:",
+      orTypeManually: "அல்லது கைமுறையாக தட்டச்சு செய்யுங்கள்",
+      stopRecording: "பதிவை நிறுத்து",
+      startRecording: "பதிவைத் தொடங்கு",
+      nextFieldIn: (s) => `அடுத்த புலம் ${s} வினாடிகளில்\u2026`,
+      cancelAdvance: "நிறுத்து",
+    },
+
+    preview: {
+      pdfPage: "PDF பக்கம்",
+    },
+
+    analytics: {
+      title: "பகுப்பாய்வு",
+      subtitle: "Delta Lake அட்டவணைகளிலிருந்து நுண்ணறிவுகள் \u2014 Databricks Lakehouse மூலம் இயக்கப்படுகிறது.",
+      overview: "கண்ணோட்டம்",
+      refresh: "புதுப்பி",
+      totalSubmissions: "மொத்த சமர்ப்பிப்புகள்",
+      voiceSubmissions: "குரல் சமர்ப்பிப்புகள்",
+      fieldsFilled: "நிரப்பப்பட்ட புலங்கள்",
+      avgTime: "சராசரி நேரம்",
+      submissionsByLanguage: "மொழி வாரியாக சமர்ப்பிப்புகள்",
+      noLanguageData: "இன்னும் மொழி தரவு இல்லை",
+      dailySubmissions: "தினசரி சமர்ப்பிப்புகள்",
+      noDailyData: "இன்னும் தினசரி தரவு இல்லை",
+      recentSubmissions: "சமீபத்திய சமர்ப்பிப்புகள்",
+      noSubmissions: "இன்னும் சமர்ப்பிப்புகள் இல்லை \u2014 இங்கு தரவைக் காண படிவத்தை நிரப்புங்கள்.",
+      tableId: "ID",
+      tableUser: "பயனர்",
+      tablePages: "பக்கங்கள்",
+      tableFields: "புலங்கள்",
+      tableVoice: "குரல்",
+      tableLanguage: "மொழி",
+      tableTime: "நேரம்",
+      tableDate: "தேதி",
+      yes: "ஆம்",
+      no: "இல்லை",
+    },
+
+    help: {
+      title: "உதவி மற்றும் அமைப்பு",
+      subtitle: "Databricks இல் AI PDF படிவ நிரப்பியை கட்டமைக்கவும் இயக்கவும் தேவையான அனைத்தும்.",
+      aboutTitle: "இந்த செயலி பற்றி",
+      aboutDescription: "AI PDF படிவ நிரப்பி என்பது Databricks க்காக உருவாக்கப்பட்ட செயலி:",
+      aboutFeatures: [
+        "Vision LLMs (OpenRouter மூலம்) பயன்படுத்தி படிவ புலங்களைக் கண்டறிகிறது",
+        "10+ இந்திய மொழிகளில் குரல் உள்ளீட்டை ஆதரிக்கிறது (Sarvam AI மூலம்)",
+        "Unity Catalog Volumes இல் PDF களை சேமிக்கிறது",
+        "Delta Lake அட்டவணைகளில் சமர்ப்பிப்புகளை பதிவு செய்கிறது",
+        "படிவ பயன்பாட்டின் பகுப்பாய்வை வழங்குகிறது",
+      ],
+      indianAiTitle: "இந்திய AI மாதிரிகள்",
+      indianAiDesc: "இந்த செயலி பேச்சிலிருந்து உரை மற்றும் உரையிலிருந்து பேச்சுக்கு Sarvam AI ஐ பயன்படுத்துகிறது. Sarvam AI இந்திய மொழிகளுக்கான AI இல் நிபுணத்துவம் பெற்ற இந்திய நிறுவனம்.",
+      apiKeysTitle: "API விசைகள்",
+      apiKeysDesc: "இவற்றை Databricks Secrets அல்லது சூழல் மாறிகளாக கட்டமையுங்கள்:",
+      unityCatalogTitle: "Unity Catalog அமைப்பு",
+      unityCatalogDesc: "உங்கள் Databricks பணியிடத்தில் பின்வருவனவற்றை உருவாக்குங்கள்:",
+      troubleshootingTitle: "சிக்கல் தீர்வு",
+      faqApiKey: "API விசை கிடைக்கவில்லை",
+      faqApiKeyAnswer: "Databricks Secrets இல் விசையை சேர்க்கவும் அல்லது சூழல் மாறியாக அமைக்கவும். பக்கப்பட்டி நிலை பேட்ஜ் விசைகள் கட்டமைக்கப்பட்டுள்ளதா என்பதைக் காட்டுகிறது.",
+      faqVolume: "Volume க்கு பதிவேற்ற முடியவில்லை",
+      faqVolumeAnswer: "Unity Catalog கட்டமைக்கப்பட்டுள்ளதை உறுதிசெய்து, சேவை முதன்மையாளருக்கு READ/WRITE VOLUME அனுமதிகள் உள்ளன என்பதை உறுதிப்படுத்துங்கள்",
+      faqAnalytics: "பகுப்பாய்வு தரவு இல்லை",
+      faqAnalyticsAnswer: "Databricks SQL Editor இல் setup/create_tables.sql ஐ இயக்கி SQL_WAREHOUSE_ID அமைக்கப்பட்டுள்ளதை உறுதிப்படுத்துங்கள்.",
+    },
+
+    langSelector: {
+      label: "மொழி",
+      en: "English",
+      hi: "हिन्दी",
+      mr: "मराठी",
+      ta: "தமிழ்",
+    },
+  },
+};
+
+export default translations;

@@ -1,0 +1,15 @@
+command:
+  - uvicorn
+  - main:app
+  - --host
+  - "0.0.0.0"
+  - --port
+  - "${DATABRICKS_APP_PORT:-8000}"
+
+env:
+  - name: OPENROUTER_API_KEY
+    valueFrom: openrouter-api-key
+  - name: SARVAM_API_KEY
+    valueFrom: sarvam-api-key
+  - name: SQL_WAREHOUSE_ID
+    valueFrom: sql-warehouse

@@ -1,0 +1,42 @@
+bundle:
+  name: ai-pdf-form-filler
+
+resources:
+  apps:
+    ai-pdf-filler:
+      name: ai-pdf-filler
+      source_code_path: .
+      config:
+        command:
+          - uvicorn
+          - main:app
+          - --host
+          - "0.0.0.0"
+          - --port
+          - "${DATABRICKS_APP_PORT:-8000}"
+        env:
+          - name: OPENROUTER_API_KEY
+            value_from: openrouter-api-key
+          - name: SARVAM_API_KEY
+            value_from: sarvam-api-key
+          - name: SQL_WAREHOUSE_ID
+            value_from: sql-warehouse
+      resources:
+        - name: openrouter-api-key
+          secret:
+            key: openrouter-api-key
+            scope: pdf-form-filler
+            permission: READ
+        - name: sarvam-api-key
+          secret:
+            key: sarvam-api-key
+            scope: pdf-form-filler
+            permission: READ
+        - name: sql-warehouse
+          sql_warehouse:
+            id: 6a3dd3cdcaa93d44
+            permission: CAN_USE
+
+targets:
+  dev:
+    default: true
